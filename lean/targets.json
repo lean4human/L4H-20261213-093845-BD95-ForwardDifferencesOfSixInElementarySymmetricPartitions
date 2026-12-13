@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8487af69e545fa55ca814783107407b0449b8a52aa84d3bfadcdbe93009fcccd",
-      "source": {
-        "revision": "5c630fa921b8a1345f1b1133c2b5ad9d4b2936fb",
-        "path": "README.md",
-        "sha256": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca",
-          "Bruce E. Sagan"
-        ],
-        "locator": "Section Five, Conjecture Eighteen, second displayed equality",
-        "prior_credit": "Ballantine, Beck, Merca, and Sagan state this equality in the third arXiv version of Elementary symmetric partitions."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for all integers $n\\ge 0$ and $k\\ge 2$,\n\n$$\n\\Delta^{k-1}m_6\\bigl(\\operatorname{ImP}_k(n)\\bigr) = m_6\\bigl(\\mathcal P(n)\\bigr) + m_2\\bigl(\\mathcal P(n-2)\\bigr) - m_3\\bigl(\\mathcal P(n-2)\\bigr).\n$$",
@@ -38,7 +23,46 @@
           "title": "初等对称分拆中数值为六的部件重数的前向差分",
           "value": "这个猜想把不同初等对称像中某个部件的总重数的前向差分，与普通整数分拆中的部件总重数联系起来。预期的差分值与初等对称多项式的次数无关。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A negative ordinary weight has no partitions, zero has just the empty partition, and weight one has no parts of size two, three or six. The image is empty below the degree, and no product six can occur anywhere below weight degree plus three. The forward difference order degree minus one therefore gives zero at base weights zero through three, as do the three ordinary terms at those weights. Degree two is included.",
+        "correspondence": {
+          "conclusion": "The order is the degree minus one. The right side adds the ordinary count of six at the base weight and of two at the weight two less than it, and subtracts the ordinary count of three at that same shifted weight.",
+          "correspondence": "Natural weights and degrees with an explicit degree bound represent the source domain. Sorted lists represent partitions, multisets represent the order-free product partitions, and finite-set image removes duplicate output partitions.",
+          "definitions": "Use weakly decreasing positive partitions, products indexed by subsets of positions, distinct output partitions, counts with repetition inside individual partitions, and the forward difference on the weight.",
+          "hypotheses": "The base weight is an integer at least zero and the degree is an integer at least two. The image domain includes all partitions of the given weight with length at least the degree.",
+          "reviewer": "site-review-rUOWoLviSCuVjM2rwjp0h67x1VJTuCjHF-SAvPdgXu4",
+          "scope": "The review covers the second displayed equality alone. The interval image of the third equality uses an inclusive disjoint union at two weights. Other equalities have their own expressions and the last alone carries a restriction on the counted part.",
+          "source_statement": "The second displayed equality of Conjecture Eighteen in Section Five of the fixed arXiv version compares an iterated forward difference of the total multiplicity of six in a single-weight elementary symmetric image set with three ordinary partition terms."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and uses local definitions for all mathematical objects. The possible use of an injectivity conjecture in a future proof does not enter the stated premises.",
+        "domains": "Natural numbers represent the base weight, degree, positive parts and list indices. Ordinary shifted weights and all arithmetic on multiplicity totals are integers.",
+        "evidence": {
+          "audit_sha256": "7e411d954cbaa5896a87373ac8c90bcf2656d83b666273bb7bb1687d226c6136",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7225285c5ddfcadb81f8ecc306ac966df228a16c6b49c341277854d2718d3ae1"
+        },
+        "nonvacuity": "At base weight four and degree two, the forward difference samples weights four and five. At weight five exactly the partition with parts three and two contributes a six, and the ordinary count of two at weight two gives one on the right.",
+        "preparer": "site-publication-5c630fa921b8a1345f1b1133c2b5ad9d4b2936fb",
+        "reviewer": "site-review-rUOWoLviSCuVjM2rwjp0h67x1VJTuCjHF-SAvPdgXu4",
+        "source_sha256": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf",
+        "target_digest": "8487af69e545fa55ca814783107407b0449b8a52aa84d3bfadcdbe93009fcccd"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Eighteen, second displayed equality",
+        "path": "README.md",
+        "prior_credit": "Ballantine, Beck, Merca, and Sagan state this equality in the third arXiv version of Elementary symmetric partitions.",
+        "revision": "5c630fa921b8a1345f1b1133c2b5ad9d4b2936fb",
+        "sha256": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf"
+      },
+      "state": "ready",
+      "target_digest": "8487af69e545fa55ca814783107407b0449b8a52aa84d3bfadcdbe93009fcccd"
     }
   }
 }
