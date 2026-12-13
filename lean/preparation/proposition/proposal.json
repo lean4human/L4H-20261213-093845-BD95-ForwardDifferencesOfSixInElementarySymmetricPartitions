@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for all integers $n\\ge 0$ and $k\\ge 2$,\n\n$$\n\\Delta^{k-1}m_6\\bigl(\\operatorname{ImP}_k(n)\\bigr) = m_6\\bigl(\\mathcal P(n)\\bigr) + m_2\\bigl(\\mathcal P(n-2)\\bigr) - m_3\\bigl(\\mathcal P(n-2)\\bigr).\n$$",
+      "id": "universal-single-weight-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 2 ≤ k →\n    forwardDifference (k - 1) (imageMultiplicitySix k) n =\n      partitionMultiplicity 6 n + partitionMultiplicity 2 ((n : ℤ) - 2) -\n        partitionMultiplicity 3 ((n : ℤ) - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal P(t)$ be the set of partitions of the integer $t$ into positive parts. Its elements are weakly decreasing sequences with sum $t$. For $t<0$ the set is empty, and for $t=0$ it consists of the empty partition.",
+      "id": "ordinary-partition-sets",
+      "lean_fragment": "private def boundedPartitions : ℕ → ℕ → ℕ → Finset (List ℕ)\n  | 0, weight, _ => if weight = 0 then {[]} else ∅\n  | slots + 1, weight, maxPart =>\n      if weight = 0 then {[]}\n      else\n        (Finset.Icc 1 (min weight maxPart)).biUnion fun part =>\n          (boundedPartitions slots (weight - part) part).image (List.cons part)\n\nprivate def partitionsOf (weight : ℕ) : Finset (List ℕ) :=\n  boundedPartitions weight weight weight",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lambda=(\\lambda_1,\\ldots,\\lambda_\\ell)\\in\\mathcal P(t)$ with $\\ell\\ge k$, let $\\operatorname{pre}_k(\\lambda)$ be the partition whose parts are the products $\\lambda_{j_1}\\cdots\\lambda_{j_k}$ over all $1\\le j_1<\\cdots<j_k\\le\\ell$. Each choice of positions contributes one part, so equal products can occur repeatedly. Let $\\operatorname{ImP}_k(t)$ be the set of all distinct partitions obtained this way.",
+      "id": "position-indexed-products",
+      "lean_fragment": "private def symmetricProducts (k : ℕ) (parts : List ℕ) : Multiset ℕ :=\n  ((Finset.range parts.length).powersetCard k).val.map fun positions =>\n    ∏ i ∈ positions, (parts[i]?).getD 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each choice of positions contributes one part, so equal products can occur repeatedly. Let $\\operatorname{ImP}_k(t)$ be the set of all distinct partitions obtained this way.",
+      "id": "distinct-fixed-weight-images",
+      "lean_fragment": "private def imageMultiplicitySix (k n : ℕ) : ℤ :=\n  let eligible := (partitionsOf n).filter fun parts => k ≤ parts.length\n  ∑ image ∈ eligible.image (symmetricProducts k), (image.count 6 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a partition $\\mu$ and $i\\in\\{2,3,6\\}$, let $m_i(\\mu)$ be the number of its parts equal to $i$. For a finite set $S$ of partitions, define $m_i(S)=\\sum_{\\mu\\in S}m_i(\\mu)$.",
+      "id": "total-part-multiplicities",
+      "lean_fragment": "private def imageMultiplicitySix (k n : ℕ) : ℤ :=\n  let eligible := (partitionsOf n).filter fun parts => k ≤ parts.length\n  ∑ image ∈ eligible.image (symmetricProducts k), (image.count 6 : ℤ)\n\nprivate def partitionMultiplicity (part : ℕ) (weight : ℤ) : ℤ :=\n  if weight < 0 then 0\n  else ∑ parts ∈ partitionsOf weight.toNat, (parts.count part : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The forward difference is $(\\Delta f)(t)=f(t+1)-f(t)$. Its iterate $\\Delta^{k-1}$ acts on the weight variable with $k$ fixed.",
+      "id": "forward-difference-in-weight",
+      "lean_fragment": "private def forwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, sequence, n => sequence n\n  | order + 1, sequence, n =>\n      forwardDifference order sequence (n + 1) - forwardDifference order sequence n\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 2 ≤ k →\n    forwardDifference (k - 1) (imageMultiplicitySix k) n =\n      partitionMultiplicity 6 n + partitionMultiplicity 2 ((n : ℤ) - 2) -\n        partitionMultiplicity 3 ((n : ℤ) - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c630fa921b8a1345f1b1133c2b5ad9d4b2936fb",
+  "reading": {
+    "en": {
+      "contribution": "This entry records the second equality of Conjecture Eighteen as a precise universal statement for a single input weight. It specifies which weights enter the ordinary counts and how repeated parts and distinct images are counted.",
+      "credit": "Cristina Ballantine, George Beck, Mircea Merca and Bruce E. Sagan state this conjecture in Section Five of the third arXiv version of Elementary symmetric partitions.",
+      "motivation": "The conjecture predicts that after taking one fewer forward differences than the degree, the total count of sixes in distinct elementary symmetric images is governed by ordinary partition counts and is independent of the degree.",
+      "statement": "Prove or disprove that for all integers $n\\ge 0$ and $k\\ge 2$,\n\n$$\n\\Delta^{k-1}m_6\\bigl(\\operatorname{ImP}_k(n)\\bigr) = m_6\\bigl(\\mathcal P(n)\\bigr) + m_2\\bigl(\\mathcal P(n-2)\\bigr) - m_3\\bigl(\\mathcal P(n-2)\\bigr).\n$$",
+      "title": "Forward differences of the multiplicity of six in elementary symmetric partitions"
+    },
+    "zh": {
+      "contribution": "本条目记录猜想十八的第二个等式，明确单一输入重量下的全称命题，并规定普通分拆计数所用的重量、像中同值部件的重数和像集合去重的方式。",
+      "credit": "Cristina Ballantine、George Beck、Mircea Merca 和 Bruce E. Sagan 在《初等对称分拆》预印本第三版的第五节提出这一猜想。",
+      "motivation": "这个猜想预言，对不同初等对称像中部件六的总重数取前向差分，差分阶数比次数少一，所得结果由普通整数分拆的部件总重数决定，且与次数无关。",
+      "statement": "证明或否证下列断言。对所有整数 $n\\ge 0$ 和 $k\\ge 2$，均有\n\n$$\n\\Delta^{k-1}m_6\\bigl(\\operatorname{ImP}_k(n)\\bigr) = m_6\\bigl(\\mathcal P(n)\\bigr) + m_2\\bigl(\\mathcal P(n-2)\\bigr) - m_3\\bigl(\\mathcal P(n-2)\\bigr).\n$$",
+      "title": "初等对称分拆中数值为六的部件重数的前向差分"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093845-BD95-ForwardDifferencesOfSixInElementarySymmetricPartitions",
+  "review_scope": {
+    "boundary_cases": "A negative ordinary weight has no partitions, zero has just the empty partition, and weight one has no parts of size two, three or six. The image is empty below the degree, and no product six can occur anywhere below weight degree plus three. The forward difference order degree minus one therefore gives zero at base weights zero through three, as do the three ordinary terms at those weights. Degree two is included.",
+    "correspondence": {
+      "conclusion": "The order is the degree minus one. The right side adds the ordinary count of six at the base weight and of two at the weight two less than it, and subtracts the ordinary count of three at that same shifted weight.",
+      "correspondence": "Natural weights and degrees with an explicit degree bound represent the source domain. Sorted lists represent partitions, multisets represent the order-free product partitions, and finite-set image removes duplicate output partitions.",
+      "definitions": "Use weakly decreasing positive partitions, products indexed by subsets of positions, distinct output partitions, counts with repetition inside individual partitions, and the forward difference on the weight.",
+      "hypotheses": "The base weight is an integer at least zero and the degree is an integer at least two. The image domain includes all partitions of the given weight with length at least the degree.",
+      "reviewer": "site-review-rUOWoLviSCuVjM2rwjp0h67x1VJTuCjHF-SAvPdgXu4",
+      "scope": "The review covers the second displayed equality alone. The interval image of the third equality uses an inclusive disjoint union at two weights. Other equalities have their own expressions and the last alone carries a restriction on the counted part.",
+      "source_statement": "The second displayed equality of Conjecture Eighteen in Section Five of the fixed arXiv version compares an iterated forward difference of the total multiplicity of six in a single-weight elementary symmetric image set with three ordinary partition terms."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and uses local definitions for all mathematical objects. The possible use of an injectivity conjecture in a future proof does not enter the stated premises.",
+    "domains": "Natural numbers represent the base weight, degree, positive parts and list indices. Ordinary shifted weights and all arithmetic on multiplicity totals are integers.",
+    "nonvacuity": "At base weight four and degree two, the forward difference samples weights four and five. At weight five exactly the partition with parts three and two contributes a six, and the ordinary count of two at weight two gives one on the right.",
+    "preparer": "site-publication-5c630fa921b8a1345f1b1133c2b5ad9d4b2936fb",
+    "reviewer": "site-review-rUOWoLviSCuVjM2rwjp0h67x1VJTuCjHF-SAvPdgXu4",
+    "source_sha256": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf",
+    "target_digest": "8487af69e545fa55ca814783107407b0449b8a52aa84d3bfadcdbe93009fcccd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca",
+      "Bruce E. Sagan"
+    ],
+    "locator": "Section Five, Conjecture Eighteen, second displayed equality",
+    "path": "README.md",
+    "prior_credit": "Ballantine, Beck, Merca, and Sagan state this equality in the third arXiv version of Elementary symmetric partitions.",
+    "revision": "5c630fa921b8a1345f1b1133c2b5ad9d4b2936fb",
+    "sha256": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf"
+  },
+  "source_digest": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf",
+  "sources": {
+    "README.md": {
+      "sha256": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n-- The bound on the number of parts decreases with each positive part chosen.\nprivate def boundedPartitions : ℕ → ℕ → ℕ → Finset (List ℕ)\n  | 0, weight, _ => if weight = 0 then {[]} else ∅\n  | slots + 1, weight, maxPart =>\n      if weight = 0 then {[]}\n      else\n        (Finset.Icc 1 (min weight maxPart)).biUnion fun part =>\n          (boundedPartitions slots (weight - part) part).image (List.cons part)\n\nprivate def partitionsOf (weight : ℕ) : Finset (List ℕ) :=\n  boundedPartitions weight weight weight\n\n-- Distinct choices of positions can produce equal parts in the image partition.\nprivate def symmetricProducts (k : ℕ) (parts : List ℕ) : Multiset ℕ :=\n  ((Finset.range parts.length).powersetCard k).val.map fun positions =>\n    ∏ i ∈ positions, (parts[i]?).getD 1\n\nprivate def imageMultiplicitySix (k n : ℕ) : ℤ :=\n  let eligible := (partitionsOf n).filter fun parts => k ≤ parts.length\n  ∑ image ∈ eligible.image (symmetricProducts k), (image.count 6 : ℤ)\n\nprivate def partitionMultiplicity (part : ℕ) (weight : ℤ) : ℤ :=\n  if weight < 0 then 0\n  else ∑ parts ∈ partitionsOf weight.toNat, (parts.count part : ℤ)\n\nprivate def forwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, sequence, n => sequence n\n  | order + 1, sequence, n =>\n      forwardDifference order sequence (n + 1) - forwardDifference order sequence n\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 2 ≤ k →\n    forwardDifference (k - 1) (imageMultiplicitySix k) n =\n      partitionMultiplicity 6 n + partitionMultiplicity 2 ((n : ℤ) - 2) -\n        partitionMultiplicity 3 ((n : ℤ) - 2)\n",
+    "state": "preparing",
+    "target_digest": "8487af69e545fa55ca814783107407b0449b8a52aa84d3bfadcdbe93009fcccd"
+  },
+  "target_id": "proposition"
+}
