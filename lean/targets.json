@@ -9,5 +9,36 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093845-BD95-ForwardDifferencesOfSixInElementarySymmetricPartitions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8487af69e545fa55ca814783107407b0449b8a52aa84d3bfadcdbe93009fcccd",
+      "source": {
+        "revision": "5c630fa921b8a1345f1b1133c2b5ad9d4b2936fb",
+        "path": "README.md",
+        "sha256": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf",
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Eighteen, second displayed equality",
+        "prior_credit": "Ballantine, Beck, Merca, and Sagan state this equality in the third arXiv version of Elementary symmetric partitions."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for all integers $n\\ge 0$ and $k\\ge 2$,\n\n$$\n\\Delta^{k-1}m_6\\bigl(\\operatorname{ImP}_k(n)\\bigr) = m_6\\bigl(\\mathcal P(n)\\bigr) + m_2\\bigl(\\mathcal P(n-2)\\bigr) - m_3\\bigl(\\mathcal P(n-2)\\bigr).\n$$",
+          "title": "Forward differences of the multiplicity of six in elementary symmetric partitions",
+          "value": "The conjecture relates the forward differences of a part count over distinct elementary symmetric images to ordinary partition multiplicities. Its predicted value is independent of the degree."
+        },
+        "zh": {
+          "statement": "证明或否证下列断言。对所有整数 $n\\ge 0$ 和 $k\\ge 2$，均有\n\n$$\n\\Delta^{k-1}m_6\\bigl(\\operatorname{ImP}_k(n)\\bigr) = m_6\\bigl(\\mathcal P(n)\\bigr) + m_2\\bigl(\\mathcal P(n-2)\\bigr) - m_3\\bigl(\\mathcal P(n-2)\\bigr).\n$$",
+          "title": "初等对称分拆中数值为六的部件重数的前向差分",
+          "value": "这个猜想把不同初等对称像中某个部件的总重数的前向差分，与普通整数分拆中的部件总重数联系起来。预期的差分值与初等对称多项式的次数无关。"
+        }
+      }
+    }
+  }
 }
