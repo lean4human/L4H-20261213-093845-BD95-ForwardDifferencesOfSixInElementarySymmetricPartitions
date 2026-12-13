@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weights zero and one yield negative shifted weights. Weights two and three yield shifted weights zero and one. At all four base weights both sides are zero.",
+      "clause": "universal-single-weight-equality",
+      "conclusion": "The ordinary terms have signs plus, plus and minus and count six at the base weight and two and three at the weight shifted down by two. The proposition is equality.",
+      "definitions": "The target compares the order degree minus one forward difference of the multiplicity of six in the single-weight image with three ordinary partition multiplicities.",
+      "dependencies": "The equality uses local finite partition and image enumerations and integer forward differences. It assumes no previously proved identity or global injectivity.",
+      "hypotheses": "The sole degree hypothesis is two or greater. The natural number type enforces nonnegative weight and the formula requires neither injectivity nor a prime parameter.",
+      "nonvacuity": "At base weight four and degree two, weight four gives no product six and weight five gives exactly one occurrence from the partition with parts three and two. The right side is one.",
+      "quantifiers": "The two universal natural number variables cover all integer weights from zero and all integer degrees from two under the displayed lower bound.",
+      "scope_and_credit": "This is the second equality individually displayed under Conjecture Eighteen of Ballantine, Beck, Merca and Sagan. The range condition on the last equality belongs to that separate clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero weight the only list is empty. A zero-slot positive remainder contributes no list. The ordinary multiplicity helper separately assigns zero at every negative weight.",
+      "clause": "ordinary-partition-sets",
+      "conclusion": "The finite set contains each sorted representative once. Repeated values within a partition remain repeated entries of a list.",
+      "definitions": "The first part ranges from one through the smaller of the remaining weight and its current upper bound. Each recursive call sets the next upper bound to that part and subtracts it from the remaining weight.",
+      "dependencies": "The recursion uses a finite closed interval on natural numbers, finite union and list cons. Each part is bounded by the remaining weight, so natural subtraction gives the correct remainder.",
+      "hypotheses": "A positive part uses a slot and decreases the remaining weight by at least one. Starting with the weight as the number of slots suffices for every eligible list.",
+      "nonvacuity": "For weight two the enumeration contains the one-part list with entry two and the two-part list with both entries equal to one.",
+      "quantifiers": "For each nonnegative weight the enumerator ranges over all weakly decreasing lists of positive natural parts of that weight.",
+      "scope_and_credit": "The representation matches the ordinary integer partition convention in Section One of the paper and supplies all ordinary and eligible fixed-weight partition sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length exactly equal to the degree the entire position set is the sole selection. For the conjecture, shorter lists are excluded by the image helper.",
+      "clause": "position-indexed-products",
+      "conclusion": "Mapping the multiset of position subsets to their products preserves separate entries when distinct subsets yield the same part value.",
+      "definitions": "The finite range consists precisely of the zero-based positions of the list. The cardinality-constrained powerset is the zero-based form of the paper’s strictly increasing position selections.",
+      "dependencies": "The construction uses the cardinality-restricted powerset and a natural-number product. The default value in the lookup is unreachable on the finite range.",
+      "hypotheses": "The image helper filters for length at least the degree. Every selected index then comes from the valid position range, so every lookup retrieves an actual part.",
+      "nonvacuity": "For the partition with parts six, one and one at degree two, the products from the two choices pairing six with one both remain in the output.",
+      "quantifiers": "For each eligible partition and fixed degree, every subset of its positions of cardinality equal to the degree contributes one entry.",
+      "scope_and_credit": "The source is the elementary symmetric polynomial and the induced partition in Section One. Order is immaterial in the output, while multiplicity remains part of partition equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The image is empty when the input weight is smaller than the degree. A nonempty image can also contribute zero when none of its parts is six.",
+      "clause": "distinct-fixed-weight-images",
+      "conclusion": "Each distinct image contributes the number of its parts equal to six. Equal input products within an image are already represented by repeated multiset entries.",
+      "definitions": "The filter restricts to the paper’s length-bounded partition set, and finite-set image identifies equal output multisets before the sum.",
+      "dependencies": "Finite-set image uses equality of output multisets. Its use implements image-set semantics without an injectivity assumption.",
+      "hypotheses": "The only eligibility rule for a partition of the input weight is having at least as many parts as the chosen degree.",
+      "nonvacuity": "The partition with parts three and two at weight five and degree two produces a one-part image with entry six and contributes one.",
+      "quantifiers": "For each pair of degree and weight, the outer sum ranges over precisely the distinct output partitions of all eligible inputs at that weight.",
+      "scope_and_credit": "Section One defines the image at one weight. Section Five’s bracket notation instead forms a disjoint union across the inclusive endpoints and occurs in different conjecture clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative weights contribute zero by the explicit guard. The empty partition at weight zero has no parts, and weight one contributes zero for two, three and six.",
+      "clause": "total-part-multiplicities",
+      "conclusion": "The image count sums over distinct multisets and the ordinary count sums over distinct sorted lists. The totals and their difference are integer-valued.",
+      "definitions": "A list count or multiset count gives the local multiplicity. A finite sum of the integer-cast counts gives the total over the relevant set of partitions.",
+      "dependencies": "The signed guard is applied before conversion to a natural weight. Using integer totals preserves subtraction and negative intermediate differences.",
+      "hypotheses": "Ordinary multiplicities at negative weights are zero. In the target the image helper uses the part six and the ordinary helper uses parts six, two and three.",
+      "nonvacuity": "At weight two the ordinary total multiplicity of two is one. At weight three the ordinary total multiplicities of two and of three are both one.",
+      "quantifiers": "The two helpers evaluate the needed total multiplicities for each requested weight. The ordinary helper is generic in the part value.",
+      "scope_and_credit": "The two levels of counting implement the occurrence and finite-set multiplicities defined in Section One of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order degree minus one samples weights from the base weight through the base weight plus degree minus one, inclusively. For base weights zero through three all these samples are below degree plus three and have zero six count.",
+      "clause": "forward-difference-in-weight",
+      "conclusion": "The fixed sequence is obtained by partially applying the image multiplicity helper to the degree. The resulting operator varies only the weight.",
+      "definitions": "The order-zero branch evaluates the sequence at its argument. The successor branch subtracts the lower-order value at the current weight from the one at the successor weight.",
+      "dependencies": "The recurrence uses only the successor operation on natural weights and subtraction on integers. The same sequence is passed unchanged in both recursive calls.",
+      "hypotheses": "The lower bound on the degree makes the natural-number difference defining the order agree with the paper’s positive integer order.",
+      "nonvacuity": "Degree two yields the first forward difference of the weight sequence. At base weight four the difference is positive because the weight-five sample contains one six.",
+      "quantifiers": "For each fixed degree and each nonnegative base weight, the order is the degree minus one and all evaluations keep the original degree.",
+      "scope_and_credit": "The forward orientation is the one in Section Two and the iteration in the second equality of Conjecture Eighteen applies to that weight variable.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7225285c5ddfcadb81f8ecc306ac966df228a16c6b49c341277854d2718d3ae1",
+  "repository": "lean4human/L4H-20261213-093845-BD95-ForwardDifferencesOfSixInElementarySymmetricPartitions",
+  "reviewer_operation": "site-review-rUOWoLviSCuVjM2rwjp0h67x1VJTuCjHF-SAvPdgXu4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement includes both universal bounds and the whole second displayed equality of Conjecture Eighteen. The frozen assumptions and Lean clauses account for ordinary partitions at positive, zero and negative weights, the length restriction and products indexed by positions, distinct images, local and aggregate part multiplicities, and forward differences with fixed degree. The separately displayed equalities have independent expressions under the common bounds. The final restriction on the counted part applies solely to the sixth equality. Section One and Section Two supply the definitions used in the selected clause.",
+  "source_digest": "3602392cd57b2d52c8006464813e10bdd021be602bc3cf5185ee78169ee532cf",
+  "target_id": "proposition"
+}
